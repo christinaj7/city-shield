@@ -6,6 +6,8 @@
 
 **Follow the signal from a connected city scene into an interactive infrastructure dashboard.**
 
+<p><a href="https://cityshield-ai-seven.vercel.app"><strong>🚀 Open the live demo</strong></a></p>
+
 <p>
   <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white" alt="React 19" />
   <img src="https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white" alt="TypeScript 5.7" />
@@ -117,6 +119,18 @@ curl http://127.0.0.1:8000/api/health
 ```
 
 </details>
+
+## ☁️ Deploy to Vercel
+
+The root `vercel.json` configures the Vite frontend and FastAPI backend as Vercel Services: `/api/*` requests go to FastAPI, and other routes go to the frontend.
+
+From the project root, run:
+
+```bash
+npx vercel@latest deploy --prod
+```
+
+Sign in or create a Vercel project when prompted. The demo SQLite database uses the function's temporary `/tmp` storage on Vercel, so simulated changes are not durable across cold starts. Use persistent database storage before relying on this setup beyond a demo.
 
 ## 🔌 API at a glance
 

@@ -1,9 +1,14 @@
 import sqlite3
 import json
+import os
 from pathlib import Path
 from typing import List, Dict, Any
 
-DB_PATH = Path(__file__).parent.parent / "cityshield.db"
+DB_PATH = (
+    Path("/tmp/cityshield.db")
+    if os.environ.get("VERCEL") == "1"
+    else Path(__file__).parent.parent / "cityshield.db"
+)
 
 
 def get_connection() -> sqlite3.Connection:
